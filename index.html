@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FROSTPATH — Persistent Operational Memory for Cold-Chain Logistics</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name font-display">FROSTPATH</span>
+          <span class="brand-sub">Team VEXORIN · Cold-Chain Memory</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#guide-map">What To Click</a>
+        <a href="#studio">Live Studio</a>
+        <a href="#teach">Teach Agent</a>
+      </div>
+
+      <div class="nav-right">
+        <span class="status-pill amber">Synthetic Demo</span>
+        <span class="status-pill mint"><span class="dot pulse"></span>Hindsight Live</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BIG ANIMATED WELCOME HERO (Zero-Knowledge Friendly) -->
+  <header id="top" class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        HackWithHyderabad 4.0 · Powered by Hindsight Operational Memory
+      </div>
+
+      <h1>
+        Cold trucks warm up.<br />
+        Normal alarms forget.<br />
+        <span class="hero-gradient">FROSTPATH remembers.</span>
+      </h1>
+
+      <p class="hero-lead">
+        When fresh strawberries hit <strong>8.7°C</strong> inside a truck, a sensor alert alone can't tell you if a warehouse door was simply left open—or if that exact truck's cooling unit keeps failing on the highway.
+        <strong>FROSTPATH</strong> remembers past deliveries, compares real engineer outcomes, and gets smarter every time you teach it.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-mint" onclick="jumpToStep(1, true)">
+          Start Interactive 4-Step Demo →
+        </button>
+        <a class="btn btn-ghost" href="#guide-map">
+          Show Me How This Site Works
+        </a>
+      </div>
+
+      <!-- GNOME-STYLE BIG ANIMATED ICON GUIDE MAP -->
+      <div id="guide-map" class="gnome-showcase">
+        <div id="tile1" class="gnome-tile active" onclick="jumpToStep(1, true)">
+          <div class="squircle coral">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
+            </svg>
+          </div>
+          <div class="tile-step">Click 1 · SHP-3091</div>
+          <h3>Memory Battle</h3>
+          <p>Run the exact same 8.7°C alert through a normal AI vs. FROSTPATH and see the difference side-by-side.</p>
+        </div>
+
+        <div id="tile2" class="gnome-tile" onclick="jumpToStep(2, true)">
+          <div class="squircle amber">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <div class="tile-step">Click 2 · SHP-3095</div>
+          <h3>Unseen Problem</h3>
+          <p>Inspect a brand-new truck anomaly that FROSTPATH has never seen before—watch it stay honest about missing clues.</p>
+        </div>
+
+        <div id="tile3" class="gnome-tile" onclick="jumpToStep(3, true)">
+          <div class="squircle mint">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+          </div>
+          <div class="tile-step">Click 3 · Teach It</div>
+          <h3>Save Real Outcome</h3>
+          <p>Act as the ops engineer: confirm what actually caused the spike and save it permanently into Hindsight.</p>
+        </div>
+
+        <div id="tile4" class="gnome-tile" onclick="jumpToStep(4, true)">
+          <div class="squircle violet">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a7 7 0 0 0-7 7c0 2.5 1.3 4.7 3.3 6 .4.3.7.8.7 1.3V18a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-1.7c0-.5.3-1 .7-1.3 2-1.3 3.3-3.5 3.3-6a7 7 0 0 0-7-7Z"/><path d="M9 22h6"/>
+            </svg>
+          </div>
+          <div class="tile-step">Click 4 · SHP-3096</div>
+          <h3>Instant Learning Proof</h3>
+          <p>Run the very next shipment on that truck and watch FROSTPATH recall the exact lesson you taught it seconds ago.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIVE STUDIO -->
+  <main id="studio" class="container">
+    <section class="surface-card">
+      <!-- Plain-English Step Guide Callout -->
+      <div class="guide-callout">
+        <div class="guide-callout-left">
+          <div id="guideNum" class="guide-num font-display">1</div>
+          <div>
+            <h2 id="guideTitle" style="font-size:16px; color:#fff;">Step 1: Watch Standard AI vs. FROSTPATH side-by-side</h2>
+            <p id="guideDesc" style="font-size:13px; color:#98a2b3; margin:4px 0 0;">
+              Fresh strawberries on truck TS-09-UA-4821 warmed up to 8.7°C. Click Run Investigation to compare a zero-memory AI against FROSTPATH backed by 20 historical deliveries.
+            </p>
+          </div>
+        </div>
+        <button id="guideRunBtn" class="btn btn-mint btn-sm" onclick="runInvestigation()">
+          Run Step 1 Battle →
+        </button>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-grid">
+        <div class="field">
+          <label for="shipmentSelect">Choose a Shipment Record (Live Demo or 20 Past Trips)</label>
+          <select id="shipmentSelect" onchange="onShipmentChanged()"></select>
+        </div>
+
+        <div class="field">
+          <label for="modeSelect">Mode (Same AI Model, Same Data)</label>
+          <select id="modeSelect">
+            <option value="battle" selected>Memory Battle (Standard AI vs. FROSTPATH)</option>
+            <option value="frostpath">FROSTPATH Only (Hindsight Memory)</option>
+            <option value="stateless">Standard AI Only (No Memory)</option>
+          </select>
+        </div>
+
+        <button id="runBtn" class="btn btn-mint" onclick="runInvestigation()">
+          Run Investigation
+        </button>
+      </div>
+
+      <!-- Shipment Chips + Custom CSV Upload -->
+      <div class="meta-row">
+        <div id="shipmentMetaBar" class="meta-chips">Loading shipment...</div>
+        <label class="upload-label">
+          ↑ Upload Your Own CSV
+          <input id="csvFileInput" type="file" accept=".csv" style="display:none" onchange="onCustomCsvUpload(event)" />
+        </label>
+      </div>
+
+      <!-- KPIs + Clean Zoomed Temperature Curve -->
+      <div class="telemetry-grid">
+        <div id="kpiGrid" class="kpi-grid"></div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 style="font-size:15px; color:#fff;">Live Cargo Temperature Curve</h3>
+              <p style="font-size:12px; color:#98a2b3; margin:2px 0 0;">Zoomed cleanly to cargo temperature · Red shaded zone = unsafe</p>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span id="ambientChip" class="status-pill">Outside: --°C</span>
+              <span id="excursionBadge" class="status-pill amber">--</span>
+            </div>
+          </div>
+          <div id="chartContainer" class="chart-wrap"></div>
+          <div id="chartFooter" class="chart-foot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading Spinner -->
+    <section id="loadingSection" class="section-block surface-card loader-box animate-in" style="display:none;">
+      <div class="spinner"></div>
+      <h3 style="font-size:18px; color:#fff;">Analyzing temperature curve & searching Hindsight memory...</h3>
+      <p style="font-size:13.5px; color:#98a2b3; max-width:480px; margin:8px auto 0;">
+        Both Standard AI and FROSTPATH read the exact same sensor file. Only FROSTPATH recalls past trips across trucks and warehouses.
+      </p>
+    </section>
+
+    <!-- Live Agent Pipeline Trace -->
+    <section id="traceSection" class="section-block surface-card animate-in" style="display:none;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h3 style="font-size:16px; color:#fff;">What the Agent Just Did (Live 5-Tool Trace)</h3>
+          <p style="font-size:12.5px; color:#98a2b3; margin:2px 0 0;">Real API execution timing — zero faked animations</p>
+        </div>
+        <span id="modelBadge" class="status-pill font-mono"></span>
+      </div>
+      <div id="traceList" class="trace-grid"></div>
+    </section>
+
+    <!-- Side-by-Side Battle Results -->
+    <section id="resultsSection" class="section-block"></section>
+
+    <!-- STEP 3: TEACH FROSTPATH -->
+    <section id="teach" class="section-block surface-card frost-highlight">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:20px;">
+        <div style="max-width:640px;">
+          <span class="status-pill mint" style="margin-bottom:10px;">Step 3 · Human-in-the-Loop Learning</span>
+          <h2 style="font-size:24px; color:#fff; margin-top:8px;">Teach FROSTPATH a Verified Outcome</h2>
+          <p style="font-size:13.5px; color:#98a2b3; margin:8px 0 0;">
+            After a human checks the truck, record what really caused the warming. FROSTPATH stores this in <strong>Hindsight Cloud</strong> so the very next shipment immediately benefits from your team's real experience.
+          </p>
+        </div>
+        <div class="sub-card" style="padding:12px 16px;">
+          <div style="font-size:11px; color:#98a2b3;">Saving lesson for</div>
+          <div id="teachTargetLabel" class="font-mono" style="font-size:13px; color:#34d399; font-weight:700; margin-top:3px;">SHP-3095 · TS-12-UD-9030</div>
+        </div>
+      </div>
+
+      <div class="teach-grid-3">
+        <div class="field">
+          <label for="outCause">Verified Cause (What actually happened?)</label>
+          <input id="outCause" type="text" value="Door seal frost buildup during 20-min idle at Shamshabad Dock A" />
+        </div>
+        <div class="field">
+          <label for="outIntervention">Action Taken</label>
+          <input id="outIntervention" type="text" value="Replaced perimeter door gasket and moved leafy greens to Bay 2 cold room" />
+        </div>
+        <div class="field">
+          <label for="outResult">Verified Cargo Result</label>
+          <input id="outResult" type="text" value="90% leafy greens passed QA; gasket check flagged for fleet" />
+        </div>
+      </div>
+
+      <div class="teach-grid-bottom">
+        <div class="field">
+          <label for="outEngineer">Verified By (Engineer / Ops Manager)</label>
+          <input id="outEngineer" type="text" value="K. Rao (Cold-Chain Ops)" />
+        </div>
+        <div class="field">
+          <label for="outNotes">Extra Notes (Optional)</label>
+          <input id="outNotes" type="text" placeholder="Any extra detail for future investigations..." />
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button id="retainBtn" class="btn btn-mint" onclick="submitVerifiedOutcome()">Save to Hindsight</button>
+          <button class="btn btn-ghost" onclick="jumpToStep(4, true)">Step 4 →</button>
+        </div>
+      </div>
+
+      <div id="outcomeStatus" style="display:none; margin-top:16px;" class="reflect-box"></div>
+    </section>
+
+    <!-- Integrity Footer -->
+    <footer class="site-footer">
+      <div style="max-width:700px;">
+        <strong style="color:#fff;">Core Rule: A historical incident is evidence, not proof.</strong>
+        <p style="margin:4px 0 0;">All demonstration shipment logs are synthetic and clearly labeled. FROSTPATH never fakes engineer sign-offs, never automates cooling hardware, and never declares food safe without human inspection.</p>
+      </div>
+      <div>Team VEXORIN · HackWithHyderabad 4.0</div>
+    </footer>
+  </main>
+
+  <!-- FLOATING GNOME-STYLE LIVE GUIDE COACH -->
+  <div class="coach-dock">
+    <div class="coach-left">
+      <span id="coachStepBadge" class="coach-badge">Guide · Step 1 of 4</span>
+      <span id="coachText" class="coach-text">Click "Run Battle" to compare zero-memory AI vs. FROSTPATH on SHP-3091.</span>
+    </div>
+    <button id="coachBtn" class="btn btn-mint btn-sm" onclick="runInvestigation()">Run Battle →</button>
+  </div>
+
+  <script>
+    let shipmentsCache = [];
+    let currentTelemetry = null;
+    let customCsvPayload = null;
+    let activeStep = 1;
+
+    const STEPS = {
+      1: {
+        shipmentId: "SHP-3091",
+        mode: "battle",
+        title: "Step 1: Watch Standard AI vs. FROSTPATH side-by-side",
+        desc: "Fresh strawberries on truck TS-09-UA-4821 warmed to 8.7°C. Run the Memory Battle to see a normal AI guess generically while FROSTPATH recalls past failures on this exact truck and dock.",
+        btn: "Run Step 1 Battle →",
+        coach: "Click 'Run Step 1 Battle' to see zero-memory AI vs. FROSTPATH side-by-side."
+      },
+      2: {
+        shipmentId: "SHP-3095",
+        mode: "frostpath",
+        title: "Step 2: Test an unfamiliar anomaly (SHP-3095)",
+        desc: "Truck TS-12-UD-9030 warmed to 9.1°C while idling at Shamshabad Dock A. Run FROSTPATH first to see how it flags missing evidence honestly when no identical precedent exists yet.",
+        btn: "Investigate SHP-3095 →",
+        coach: "Run SHP-3095 first, then we'll teach FROSTPATH the real cause in Step 3."
+      },
+      3: {
+        shipmentId: "SHP-3095",
+        mode: "frostpath",
+        title: "Step 3: Teach FROSTPATH the verified engineer outcome",
+        desc: "Click 'Save to Hindsight' in the green section below to permanently save the verified door-seal frost cause into Hindsight Cloud.",
+        btn: "Scroll to Teach Form ↓",
+        coach: "Click 'Save to Hindsight' below to teach FROSTPATH what really happened."
+      },
+      4: {
+        shipmentId: "SHP-3096",
+        mode: "battle",
+        title: "Step 4: Watch FROSTPATH recall what you just taught it",
+        desc: "30 minutes later, truck TS-12-UD-9030 has the exact same Shamshabad Dock A idle spike. Run Memory Battle now and watch FROSTPATH cite the lesson you saved seconds ago!",
+        btn: "Run Instant Recall Proof →",
+        coach: "Click 'Run Instant Recall Proof' to watch FROSTPATH recall your Step 3 lesson!"
+      }
+    };
+
+    const TOOL_META = {
+      analyze_telemetry: "1. Sensor Curve Check",
+      recall_shipments: "2. Hindsight Recall",
+      reflect_on_patterns: "3. Hindsight Reflect",
+      compare_precedents_and_synthesize: "4. Evidence Comparison"
+    };
+
+    function esc(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    async function init() {
+      const res = await fetch("/api/shipments");
+      const data = await res.json();
+      shipmentsCache = data.shipments || [];
+      const sel = document.getElementById("shipmentSelect");
+      sel.innerHTML = "";
+
+      const demos = shipmentsCache.filter(s => s.is_demo);
+      const hist = shipmentsCache.filter(s => !s.is_demo);
+
+      const g1 = document.createElement("optgroup");
+      g1.label = "Live Demo Scenarios";
+      demos.forEach(s => {
+        const o = document.createElement("option");
+        o.value = s.shipment_id;
+        o.textContent = `★ ${s.shipment_id} — ${s.cargo} (${s.vehicle_id})`;
+        g1.appendChild(o);
+      });
+      sel.appendChild(g1);
+
+      const g2 = document.createElement("optgroup");
+      g2.label = "20 Past Deliveries Stored in Hindsight";
+      hist.forEach(s => {
+        const o = document.createElement("option");
+        o.value = s.shipment_id;
+        o.textContent = `${s.shipment_id} · ${s.vehicle_id} · ${s.cargo} (${s.peak_temp}°C)`;
+        g2.appendChild(o);
+      });
+      sel.appendChild(g2);
+
+      await jumpToStep(1, false);
+    }
+
+    async function jumpToStep(step, doScroll = true) {
+      activeStep = step;
+      const cfg = STEPS[step];
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`tile${i}`).classList.toggle("active", i === step);
+      }
+
+      document.getElementById("guideNum").textContent = String(step);
+      document.getElementById("guideTitle").textContent = cfg.title;
+      document.getElementById("guideDesc").textContent = cfg.desc;
+      document.getElementById("guideRunBtn").textContent = cfg.btn;
+
+      document.getElementById("coachStepBadge").textContent = `Guide · Step ${step} of 4`;
+      document.getElementById("coachText").textContent = cfg.coach;
+      const coachBtn = document.getElementById("coachBtn");
+      coachBtn.textContent = cfg.btn;
+
+      customCsvPayload = null;
+      document.getElementById("shipmentSelect").value = cfg.shipmentId;
+      document.getElementById("modeSelect").value = cfg.mode;
+      await onShipmentChanged();
+
+      if (step === 3) {
+        const goTeach = () => document.getElementById("teach").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("guideRunBtn").onclick = goTeach;
+        coachBtn.onclick = goTeach;
+        if (doScroll) goTeach();
+      } else {
+        document.getElementById("guideRunBtn").onclick = () => runInvestigation();
+        coachBtn.onclick = () => runInvestigation();
+        if (doScroll) document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    async function onShipmentChanged() {
+      const id = document.getElementById("shipmentSelect").value;
+      const res = await fetch(`/api/shipments/${encodeURIComponent(id)}/telemetry`);
+      const data = await res.json();
+      currentTelemetry = data;
+      renderShipmentAndChart(data.shipment, data.rows, data.stats);
+      document.getElementById("teachTargetLabel").textContent = `${data.shipment.shipment_id} · ${data.shipment.vehicle_id}`;
+    }
+
+    async function onCustomCsvUpload(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      customCsvPayload = await f.text();
+      document.getElementById("shipmentMetaBar").innerHTML =
+        `<span class="chip" style="border-color:rgba(52,211,153,0.4);color:#6ee7b7;">Custom CSV: ${esc(f.name)}</span><span>Click Run Investigation to analyze.</span>`;
+    }
+
+    function renderShipmentAndChart(s, rows, stats) {
+      document.getElementById("shipmentMetaBar").innerHTML = `
+        <span class="chip" style="color:#fff;font-weight:700;">${esc(s.shipment_id)}</span>
+        <span class="chip font-mono" style="color:#6ee7b7;">${esc(s.vehicle_id)}</span>
+        <span class="chip">${esc(s.cargo)} (Safe ${s.safe_min_c}°C to ${s.safe_max_c}°C)</span>
+        <span style="color:#98a2b3;">${esc(s.route)}</span>
+      `;
+
+      document.getElementById("ambientChip").textContent = `Outside: ${stats.avg_ambient_c}°C`;
+      const badge = document.getElementById("excursionBadge");
+      if (stats.excursion_detected) {
+        badge.textContent = `ALERT · ${stats.excursion_duration_minutes} MIN OVER LIMIT`;
+        badge.className = "status-pill amber";
+      } else {
+        badge.textContent = "WITHIN SAFE RANGE";
+        badge.className = "status-pill mint";
+      }
+
+      const phase = String(stats.first_excursion_phase || "none").replace(/_/g, " ");
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-box">
+          <span class="kpi-label">Peak Cargo Temp</span>
+          <div class="kpi-val coral font-display">${stats.max_temp_c}°C</div>
+          <span class="kpi-sub">Safe max: ${s.safe_max_c}°C</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Time Over Limit</span>
+          <div class="kpi-val amber font-display">${stats.excursion_duration_minutes}m</div>
+          <span class="kpi-sub">Of ${(rows.length - 1) * 5}m trip</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Fastest Climb</span>
+          <div class="kpi-val mint font-display">${stats.max_rate_of_change_c_per_min > 0 ? "+" : ""}${stats.max_rate_of_change_c_per_min}°/m</div>
+          <span class="kpi-sub">Warming speed</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">Started During</span>
+          <div class="font-display" style="font-size:14px;font-weight:700;color:#fff;margin-top:8px;text-transform:capitalize;">${esc(phase)}</div>
+          <span class="kpi-sub">Initial phase</span>
+        </div>
+      `;
+
+      // Zoomed Cargo-Only Smooth SVG Area Chart
+      const W = 720, H = 220, padL = 44, padR = 20, padT = 22, padB = 28;
+      const temps = rows.map(r => r.temp_c);
+      const minV = Math.min(...temps, s.safe_min_c) - 1.2;
+      const maxV = Math.max(...temps, s.safe_max_c) + 1.5;
+
+      const xPos = i => padL + (i / Math.max(1, rows.length - 1)) * (W - padL - padR);
+      const yPos = v => padT + (1 - (v - minV) / Math.max(0.5, maxV - minV)) * (H - padT - padB);
+      const safeY = yPos(s.safe_max_c);
+      const pts = rows.map((r, i) => [xPos(i), yPos(r.temp_c)]);
+      const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L ${pts[pts.length - 1][0].toFixed(1)} ${(H - padB).toFixed(1)} L ${pts[0][0].toFixed(1)} ${(H - padB).toFixed(1)} Z`;
+
+      let peakIdx = 0;
+      for (let i = 1; i < rows.length; i++) if (rows[i].temp_c > rows[peakIdx].temp_c) peakIdx = i;
+      const peakX = pts[peakIdx][0], peakY = pts[peakIdx][1];
+
+      const grids = [0.25, 0.5, 0.75].map(f => {
+        const v = minV + (maxV - minV) * f;
+        const y = yPos(v).toFixed(1);
+        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)"/>
+                <text x="${padL - 8}" y="${Number(y) + 3}" text-anchor="end" fill="#667085" font-size="10">${v.toFixed(1)}°</text>`;
+      }).join("");
+
+      const dots = rows.map((r, i) => {
+        const hot = r.temp_c > s.safe_max_c || r.temp_c < s.safe_min_c;
+        return `<circle cx="${pts[i][0].toFixed(1)}" cy="${pts[i][1].toFixed(1)}" r="${i === peakIdx ? 5 : 2.8}" fill="${hot ? "#fb7185" : "#34d399"}">
+                  <title>t=${i * 5}m · ${r.temp_c}°C · ${r.handoff_event} · Door open: ${r.door_open}</title>
+                </circle>`;
+      }).join("");
+
+      const pillX = Math.min(W - padR - 76, Math.max(padL, peakX - 36));
+      const pillY = Math.max(2, peakY - 26);
+
+      document.getElementById("chartContainer").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;overflow:visible;">
+          <defs>
+            <linearGradient id="mintArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#34d399" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="hotZone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fb7185" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#fb7185" stop-opacity="0.03"/>
+            </linearGradient>
+          </defs>
+          <rect x="${padL}" y="${padT}" width="${W - padL - padR}" height="${Math.max(0, safeY - padT).toFixed(1)}" fill="url(#hotZone)" rx="8"/>
+          ${grids}
+          <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="rgba(255,255,255,0.14)"/>
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="rgba(255,255,255,0.14)"/>
+          <line x1="${padL}" y1="${safeY.toFixed(1)}" x2="${W - padR}" y2="${safeY.toFixed(1)}" stroke="#fb7185" stroke-dasharray="5 5" stroke-width="1.5"/>
+          <text x="${padL + 8}" y="${(safeY - 6).toFixed(1)}" fill="#fda4af" font-size="10.5" font-weight="600">Safe Ceiling (${s.safe_max_c}°C)</text>
+          <path d="${areaD}" fill="url(#mintArea)"/>
+          <path d="${lineD}" fill="none" stroke="#34d399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          ${dots}
+          <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="72" height="20" rx="10" fill="#e11d48"/>
+          <text x="${(pillX + 36).toFixed(1)}" y="${(pillY + 13.5).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${rows[peakIdx].temp_c}°C Peak</text>
+          <text x="${padL}" y="${H - 8}" fill="#98a2b3" font-size="10">0m</text>
+          <text x="${(padL + (W - padL - padR) / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#98a2b3" font-size="10">${Math.round(((rows.length - 1) * 5) / 2)}m</text>
+          <text x="${W - padR}" y="${H - 8}" text-anchor="end" fill="#98a2b3" font-size="10">${(rows.length - 1) * 5}m</text>
+        </svg>
+      `;
+
+      const doorStr = (stats.door_open_events && stats.door_open_events.length)
+        ? `Door opened at: ${stats.door_open_events.map(e => e.replace(/_/g, " ")).join(", ")}`
+        : "No door-open event logged";
+      document.getElementById("chartFooter").innerHTML = `<span>Hover any dot to see exact 5-minute sensor data</span><span style="color:#d1d5db;">${esc(doorStr)}</span>`;
+    }
+
+    async function runInvestigation() {
+      const btn = document.getElementById("runBtn");
+      const guideBtn = document.getElementById("guideRunBtn");
+      const coachBtn = document.getElementById("coachBtn");
+      const loader = document.getElementById("loadingSection");
+      const results = document.getElementById("resultsSection");
+      const traceSec = document.getElementById("traceSection");
+
+      btn.disabled = guideBtn.disabled = coachBtn.disabled = true;
+      btn.textContent = "Investigating...";
+      loader.style.display = "block";
+      traceSec.style.display = "none";
+      results.innerHTML = "";
+      loader.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      try {
+        const mode = document.getElementById("modeSelect").value;
+        const shipmentId = document.getElementById("shipmentSelect").value;
+        const payload = customCsvPayload ? { mode, csv_text: customCsvPayload } : { mode, shipment_id: shipmentId };
+
+        const res = await fetch("/api/investigate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Investigation failed");
+
+        renderShipmentAndChart(data.shipment, data.rows, data.telemetry_stats);
+        renderTraceAndReports(data);
+        traceSec.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        // Smart Coach progression hint
+        if (activeStep === 1) {
+          document.getElementById("coachText").textContent = "See the difference? Next: inspect unseen shipment SHP-3095 in Step 2.";
+          coachBtn.textContent = "Go to Step 2 →";
+          coachBtn.onclick = () => jumpToStep(2, true);
+        } else if (activeStep === 2) {
+          document.getElementById("coachText").textContent = "Now act as the engineer and teach FROSTPATH the real cause in Step 3.";
+          coachBtn.textContent = "Go to Step 3 →";
+          coachBtn.onclick = () => jumpToStep(3, true);
+        } else if (activeStep === 4) {
+          document.getElementById("coachText").textContent = "Demo complete! FROSTPATH recalled your newly saved outcome live.";
+          coachBtn.textContent = "Restart Tour ↺";
+          coachBtn.onclick = () => jumpToStep(1, true);
+        }
+      } catch (err) {
+        results.innerHTML = `<div class="surface-card" style="border-color:rgba(251,113,133,0.45);color:#fda4af;">Error: ${esc(err.message)}</div>`;
+      } finally {
+        loader.style.display = "none";
+        btn.disabled = guideBtn.disabled = coachBtn.disabled = false;
+        btn.textContent = "Run Investigation";
+      }
+    }
+
+    function renderTraceAndReports(data) {
+      const fp = data.frostpath, st = data.stateless;
+      const trace = (fp && fp.trace) || (st && st.trace) || [];
+      const model = (fp && fp.report && fp.report.model_used) || (st && st.report && st.report.model_used) || "";
+
+      const traceSec = document.getElementById("traceSection");
+      traceSec.style.display = "block";
+      document.getElementById("modelBadge").textContent = `LLM: ${model}`;
+      document.getElementById("traceList").innerHTML = trace.map(t => `
+        <div class="trace-item">
+          <div class="trace-top">
+            <span class="trace-title font-display">${esc(TOOL_META[t.tool] || t.tool)}</span>
+            <span class="trace-ms font-mono">${t.latency_ms}ms</span>
+          </div>
+          <p class="trace-desc">${esc(t.summary)}</p>
+        </div>
+      `).join("");
+
+      const box = document.getElementById("resultsSection");
+      if (st && fp) {
+        box.innerHTML = `<div class="battle-grid animate-in">
+          ${renderCard(st.report, "Standard AI (Zero Memory)", "Generic advice with no memory of past trips.", false)}
+          ${renderCard(fp.report, "FROSTPATH (Hindsight Memory)", "Backed by operational memory across trucks, hubs & verified results.", true)}
+        </div>`;
+      } else if (fp) {
+        box.innerHTML = `<div class="animate-in">${renderCard(fp.report, "FROSTPATH (Hindsight Memory)", "Backed by operational memory across trucks, hubs & verified results.", true)}</div>`;
+      } else if (st) {
+        box.innerHTML = `<div class="animate-in">${renderCard(st.report, "Standard AI (Zero Memory)", "Generic advice with no memory of past trips.", false)}</div>`;
+      }
+    }
+
+    function renderCard(rep, title, subtitle, isFrost) {
+      const hyps = (rep.leading_hypotheses || []).map(h => `<li><span style="color:${isFrost ? "#34d399" : "#667085"};">●</span><span>${esc(h)}</span></li>`).join("");
+      const checks = (rep.recommended_human_checks || []).map(c => `<li><span style="color:#34d399;font-weight:700;">✓</span><span>${esc(c)}</span></li>`).join("");
+      const uncs = (rep.uncertainty_and_missing_evidence || []).map(u => `<li style="color:#fed7aa;font-size:12.5px;"><span>•</span><span>${esc(u)}</span></li>`).join("");
+
+      const precs = (rep.precedent_comparisons || []).map(p => `
+        <div class="precedent-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong class="font-display" style="color:#6ee7b7;font-size:13.5px;">${esc(p.reference)}</strong>
+            <span class="status-pill" style="padding:3px 9px;font-size:10.5px;">Recalled Case</span>
+          </div>
+          <div class="diff-grid">
+            <div class="match-box"><strong style="color:#6ee7b7;display:block;margin-bottom:4px;">✓ What Matched</strong>${esc((p.matched_evidence || []).join("; ") || "—")}</div>
+            <div class="diff-box"><strong style="color:#fdba74;display:block;margin-bottom:4px;">≠ What Differed</strong>${esc((p.differing_evidence || []).join("; ") || "—")}</div>
+          </div>
+          <div style="font-size:12px;color:#98a2b3;">
+            <div><strong style="color:#e5e7eb;">Past Action:</strong> ${esc(p.past_intervention || "—")}</div>
+            <div style="margin-top:3px;"><strong style="color:#e5e7eb;">Verified Outcome:</strong> ${esc(p.verified_outcome || "—")}</div>
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <article class="surface-card ${isFrost ? "frost-highlight" : ""} report-block">
+          <div class="report-head">
+            <div>
+              <h3 style="font-size:18px;color:#fff;">${esc(title)}</h3>
+              <p style="font-size:12.5px;color:#98a2b3;margin:3px 0 0;">${esc(subtitle)}</p>
+            </div>
+            <span class="status-pill ${isFrost ? "mint" : ""}">${isFrost ? "Hindsight Active" : "No Memory"}</span>
+          </div>
+
+          <div class="report-takeaway">
+            <div class="section-label" style="margin-bottom:6px;">Key Takeaway</div>
+            ${esc(rep.headline_assessment)}
+          </div>
+
+          <div>
+            <div class="section-label">Leading Possibilities (Evidence, Not Proof)</div>
+            <ul class="clean-list">${hyps}</ul>
+          </div>
+
+          ${precs ? `<div><div class="section-label" style="color:#34d399;">Past Deliveries Recalled by Hindsight</div><div style="display:flex;flex-direction:column;gap:10px;">${precs}</div></div>` : ""}
+
+          ${isFrost && rep.network_pattern_reflection ? `
+          <div class="reflect-box">
+            <div class="section-label" style="color:#6ee7b7;margin-bottom:6px;">Fleet & Hub Pattern (Hindsight Reflect)</div>
+            ${esc(rep.network_pattern_reflection)}
+          </div>` : ""}
+
+          <div>
+            <div class="section-label">Recommended Human Checks</div>
+            <ul class="clean-list">${checks}</ul>
+          </div>
+
+          <div class="unc-box">
+            <div class="section-label" style="color:#fdba74;">Missing Evidence & Uncertainty</div>
+            <ul class="clean-list">${uncs}</ul>
+          </div>
+        </article>
+      `;
+    }
+
+    async function submitVerifiedOutcome() {
+      const s = (currentTelemetry && currentTelemetry.shipment) || {};
+      const btn = document.getElementById("retainBtn");
+      const st = document.getElementById("outcomeStatus");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      st.style.display = "block";
+      st.textContent = "Retaining verified outcome in Hindsight Cloud...";
+
+      try {
+        const res = await fetch("/api/outcomes/confirm", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            shipment_id: s.shipment_id || "SHP-3095",
+            vehicle_id: s.vehicle_id || "TS-12-UD-9030",
+            hub: s.hub || "Shamshabad Perishable Terminal (Dock A)",
+            cargo: s.cargo || "Fresh Leafy Greens",
+            verified_cause: document.getElementById("outCause").value,
+            intervention: document.getElementById("outIntervention").value,
+            verified_outcome: document.getElementById("outResult").value,
+            engineer: document.getElementById("outEngineer").value,
+            notes: document.getElementById("outNotes").value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Failed to save outcome");
+
+        st.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <strong>Saved permanently in Hindsight (${esc(data.bank_id)})!</strong>
+              <div style="font-size:12.5px;margin-top:3px;">Click Step 4 now to test SHP-3096 and watch FROSTPATH recall this immediately.</div>
+            </div>
+            <button class="btn btn-mint btn-sm" onclick="jumpToStep(4, true)">Run Step 4 (SHP-3096) →</button>
+          </div>
+        `;
+        document.getElementById("coachStepBadge").textContent = "Guide · Step 4 of 4";
+        document.getElementById("coachText").textContent = "Lesson saved! Click 'Run Step 4' to prove FROSTPATH recalls it live.";
+        const coachBtn = document.getElementById("coachBtn");
+        coachBtn.textContent = "Run Step 4 →";
+        coachBtn.onclick = () => jumpToStep(4, true);
+      } catch (err) {
+        st.textContent = "Error: " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save to Hindsight";
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

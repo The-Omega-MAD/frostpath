@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-dotenv
+groq
+hindsight-client
+pydantic
+python-multipart
