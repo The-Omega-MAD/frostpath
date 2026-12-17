@@ -85,19 +85,46 @@ def get_shipment_by_id(shipment_id: str) -> dict[str, Any] | None:
     return None
 
 
-def parse_csv_rows(csv_text: str) -> list[dict[str, Any]]:
+def _parse_iso_ts(value: str) -> datetime | None:
+    raw = str(value or "").strip()
+    if not raw:
+        return None
+    try:
+        if raw.endswith("Z"):
+            raw = raw[:-1] + "+00:00"
+        dt = datetime.fromisoformat(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        return None
+
+
+def parse_csv_rows(csv_text: str) -> tuple[list[dict[str, Any]], int]:
     reader = csv.DictReader(csv_text.strip().splitlines())
     rows: list[dict[str, Any]] = []
+    skipped_invalid_rows = 0
     for r in reader:
         try:
             temp_c = float(r["temp_c"])
-            ambient_c = float(r.get("ambient_c") or 35.0)
+            ambient_raw = r.get("ambient_c")
+            ambient_c = float(ambient_raw) if ambient_raw not in (None, "") else 35.0
         except (KeyError, ValueError, TypeError):
+            skipped_invalid_rows += 1
+            continue
+        if temp_c != temp_c or ambient_c != ambient_c:  # NaN
+            skipped_invalid_rows += 1
+            continue
+        ts_raw = str(r.get("timestamp", "")).strip()
+        ts_dt = _parse_iso_ts(ts_raw)
+        if ts_raw and ts_dt is None:
+            skipped_invalid_rows += 1
             continue
         door_open_raw = str(r.get("door_open", "false")).strip().lower()
         rows.append(
             {
-                "timestamp": str(r.get("timestamp", "")),
+                "timestamp": ts_raw,
+                "timestamp_dt": ts_dt,
                 "temp_c": round(temp_c, 2),
                 "ambient_c": round(ambient_c, 1),
                 "door_open": door_open_raw in {"true", "1", "yes"},
@@ -105,14 +132,17 @@ def parse_csv_rows(csv_text: str) -> list[dict[str, Any]]:
             }
         )
     if len(rows) < 2:
-        raise ValueError("Telemetry CSV must contain at least 2 valid rows with numeric temp_c.")
-    return rows
+        raise ValueError(
+            f"Telemetry CSV must contain at least 2 valid rows with numeric temp_c. Skipped invalid rows: {skipped_invalid_rows}."
+        )
+    return rows, skipped_invalid_rows
 
 
 def analyze_telemetry_rows(
     rows: list[dict[str, Any]],
     safe_min_c: float = 0.0,
     safe_max_c: float = 2.0,
+    skipped_invalid_rows: int = 0,
 ) -> dict[str, Any]:
     temps = [r["temp_c"] for r in rows]
     ambients = [r["ambient_c"] for r in rows]
@@ -122,13 +152,39 @@ def analyze_telemetry_rows(
     end_temp = temps[-1]
 
     excursion_rows = [r for r in rows if r["temp_c"] < safe_min_c or r["temp_c"] > safe_max_c]
-    # Each row represents a 5-minute sampling interval in our telemetry format
-    excursion_minutes = len(excursion_rows) * 5
+
+    # Prefer real elapsed minutes from ISO timestamps; fall back to 5-min sampling.
+    ts_list = [r.get("timestamp_dt") for r in rows]
+    has_real_timestamps = all(isinstance(ts, datetime) for ts in ts_list) and len(ts_list) >= 2
+    interval_minutes: list[float] = []
+    if has_real_timestamps:
+        for i in range(1, len(rows)):
+            dt_min = (ts_list[i] - ts_list[i - 1]).total_seconds() / 60.0
+            if dt_min <= 0:
+                has_real_timestamps = False
+                interval_minutes = []
+                break
+            interval_minutes.append(dt_min)
+
+    if has_real_timestamps:
+        excursion_minutes = 0.0
+        for i, row in enumerate(rows):
+            if row["temp_c"] < safe_min_c or row["temp_c"] > safe_max_c:
+                left = interval_minutes[i - 1] if i > 0 else 0.0
+                right = interval_minutes[i] if i < len(interval_minutes) else 0.0
+                if left and right:
+                    excursion_minutes += (left + right) / 2.0
+                else:
+                    excursion_minutes += (left or right or 0.0)
+        excursion_minutes = round(excursion_minutes, 2)
+    else:
+        interval_minutes = [5.0] * (len(rows) - 1)
+        excursion_minutes = len(excursion_rows) * 5
 
     max_slope_per_min = 0.0
     peak_slope_event = "none"
     for i in range(1, len(rows)):
-        dt_min = 5.0
+        dt_min = interval_minutes[i - 1] if i - 1 < len(interval_minutes) and interval_minutes[i - 1] > 0 else 5.0
         slope = (rows[i]["temp_c"] - rows[i - 1]["temp_c"]) / dt_min
         if abs(slope) > abs(max_slope_per_min):
             max_slope_per_min = round(slope, 3)
@@ -147,6 +203,8 @@ def analyze_telemetry_rows(
 
     return {
         "sample_count": len(rows),
+        "skipped_invalid_rows": int(skipped_invalid_rows),
+        "timestamp_mode": "actual_iso" if has_real_timestamps else "fallback_5min",
         "safe_range_c": [safe_min_c, safe_max_c],
         "start_temp_c": start_temp,
         "end_temp_c": end_temp,
@@ -172,9 +230,24 @@ class HindsightMemoryClient:
         if not self.api_key:
             raise RuntimeError("HINDSIGHT_API_KEY is missing in .env")
         self._client = Hindsight(base_url=self.base_url, api_key=self.api_key, timeout=60.0)
+        self._recent_retain_keys: dict[str, float] = {}
+
+    def _call_with_retry(self, operation: str, fn):
+        last_err: Exception | None = None
+        for attempt in range(2):
+            try:
+                return fn()
+            except Exception as e:
+                last_err = e
+                if attempt == 0:
+                    time.sleep(0.25)
+        raise RuntimeError(f"Hindsight {operation} failed: {last_err}")
 
     def recall_memories(self, query: str) -> list[dict[str, str]]:
-        res = self._client.recall(bank_id=self.bank_id, query=query)
+        try:
+            res = self._call_with_retry("recall", lambda: self._client.recall(bank_id=self.bank_id, query=query))
+        except Exception:
+            return []
         items: list[dict[str, str]] = []
         for m in getattr(res, "results", [])[:6]:
             items.append(
@@ -186,8 +259,14 @@ class HindsightMemoryClient:
         return items
 
     def reflect_patterns(self, query: str) -> str:
-        ref = self._client.reflect(bank_id=self.bank_id, query=query, include_facts=True)
-        return str(getattr(ref, "text", "")).strip()
+        try:
+            ref = self._call_with_retry(
+                "reflect",
+                lambda: self._client.reflect(bank_id=self.bank_id, query=query, include_facts=True),
+            )
+            return str(getattr(ref, "text", "")).strip()
+        except Exception:
+            return ""
 
     def retain_verified_outcome(
         self,
@@ -201,6 +280,23 @@ class HindsightMemoryClient:
         engineer: str,
         notes: str = "",
     ) -> str:
+        dedupe_key = "|".join(
+            [
+                str(shipment_id).strip().lower(),
+                str(verified_cause).strip().lower(),
+                str(intervention).strip().lower(),
+            ]
+        )
+        now = time.time()
+        # Drop stale keys and skip duplicate confirms in a short window.
+        self._recent_retain_keys = {k: v for k, v in self._recent_retain_keys.items() if now - v < 300}
+        if dedupe_key in self._recent_retain_keys:
+            return (
+                f"[DUPLICATE IGNORED] Shipment {shipment_id} already has an identical verified outcome retained recently. "
+                f"Cause: {verified_cause}. Intervention: {intervention}."
+            )
+        self._recent_retain_keys[dedupe_key] = now
+
         ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         summary = (
             f"[SYNTHETIC VERIFIED OUTCOME] Shipment {shipment_id} | Date: {ts} | "
@@ -211,20 +307,23 @@ class HindsightMemoryClient:
             f"Operator Notes: {notes or 'None'}. "
             f"Verified by: {engineer}."
         )
-        self._client.retain(
-            bank_id=self.bank_id,
-            content=summary,
-            context="operator_verified_outcome",
-            timestamp=ts,
-            metadata={
-                "shipment_id": shipment_id,
-                "vehicle_id": vehicle_id,
-                "hub": hub,
-                "cargo": cargo,
-                "verified_by_operator": "true",
-                "synthetic": "true",
-            },
-            retain_async=False,
+        self._call_with_retry(
+            "retain",
+            lambda: self._client.retain(
+                bank_id=self.bank_id,
+                content=summary,
+                context="operator_verified_outcome",
+                timestamp=ts,
+                metadata={
+                    "shipment_id": shipment_id,
+                    "vehicle_id": vehicle_id,
+                    "hub": hub,
+                    "cargo": cargo,
+                    "verified_by_operator": "true",
+                    "synthetic": "true",
+                },
+                retain_async=False,
+            ),
         )
         return summary
 

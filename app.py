@@ -5,15 +5,17 @@ Run locally: .venv/bin/uvicorn app:app --reload --port 8000
 
 from __future__ import annotations
 
+import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from backend import (
     HindsightMemoryClient,
@@ -50,6 +52,12 @@ class InvestigateRequest(BaseModel):
     hub: str = "Bowenpally Cold Hub (Dock B)"
     ambient_c: float = 37.5
 
+    @model_validator(mode="after")
+    def validate_safe_range(self):
+        if self.safe_min_c > self.safe_max_c:
+            raise ValueError("safe_min_c must be less than or equal to safe_max_c")
+        return self
+
 
 class ConfirmOutcomeRequest(BaseModel):
     shipment_id: str
@@ -68,6 +76,37 @@ def _resolve_csv_path(raw_path: str) -> Path:
     return p if p.is_absolute() else (BASE_DIR / p)
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    msgs = []
+    for err in exc.errors():
+        loc = ".".join(str(x) for x in err.get("loc", []) if x != "body")
+        msg = err.get("msg", "Invalid request")
+        msgs.append(f"{loc}: {msg}" if loc else msg)
+    return JSONResponse(status_code=400, content={"detail": "; ".join(msgs) or "Invalid request"})
+
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+    detail = exc.detail if isinstance(exc.detail, str) else str(exc.detail)
+    return JSONResponse(status_code=exc.status_code, content={"detail": detail})
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    return JSONResponse(status_code=500, content={"detail": "Internal server error"})
+
+
+@app.get("/api/health")
+def health():
+    return {
+        "status": "ok",
+        "service": "frostpath",
+        "hindsight_configured": bool(os.getenv("HINDSIGHT_API_KEY", "").strip()),
+        "groq_configured": bool(os.getenv("GROQ_API_KEY", "").strip()),
+    }
+
+
 @app.get("/api/shipments")
 def list_shipments():
     shipments = load_shipments()
@@ -82,8 +121,11 @@ def shipment_telemetry(shipment_id: str):
     csv_path = _resolve_csv_path(s["csv_path"])
     if not csv_path.exists():
         raise HTTPException(status_code=404, detail="Telemetry CSV missing")
-    rows = parse_csv_rows(csv_path.read_text(encoding="utf-8"))
-    stats = analyze_telemetry_rows(rows, s["safe_min_c"], s["safe_max_c"])
+    try:
+        rows, skipped = parse_csv_rows(csv_path.read_text(encoding="utf-8"))
+        stats = analyze_telemetry_rows(rows, float(s["safe_min_c"]), float(s["safe_max_c"]), skipped_invalid_rows=skipped)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     return {"shipment": s, "rows": rows, "stats": stats}
 
 
@@ -112,11 +154,16 @@ def investigate(req: InvestigateRequest):
         raise HTTPException(status_code=400, detail="Provide either shipment_id or csv_text.")
 
     try:
-        rows = parse_csv_rows(csv_text)
+        rows, skipped = parse_csv_rows(csv_text)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-    stats = analyze_telemetry_rows(rows, float(meta["safe_min_c"]), float(meta["safe_max_c"]))
+    stats = analyze_telemetry_rows(
+        rows,
+        float(meta["safe_min_c"]),
+        float(meta["safe_max_c"]),
+        skipped_invalid_rows=skipped,
+    )
 
     try:
         out: dict[str, Any] = {
@@ -140,8 +187,19 @@ def investigate(req: InvestigateRequest):
             fp_res, fp_trace = run_agent_investigation(meta, stats, "frostpath", HindsightMemoryClient())
             out["frostpath"] = {"report": fp_res.model_dump(), "trace": [t.model_dump() for t in fp_trace]}
         return out
+    except HTTPException:
+        raise
+    except RuntimeError as e:
+        msg = str(e)
+        if "GROQ_API_KEY is missing" in msg:
+            raise HTTPException(status_code=503, detail="GROQ_API_KEY is not configured")
+        if "HINDSIGHT_API_KEY is missing" in msg:
+            raise HTTPException(status_code=503, detail="HINDSIGHT_API_KEY is not configured")
+        raise HTTPException(status_code=502, detail=f"Investigation service error: {msg}")
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=f"Unexpected error: {type(e).__name__}")
 
 
 @app.post("/api/investigate/upload")
@@ -191,14 +249,22 @@ def confirm_outcome(req: ConfirmOutcomeRequest):
             engineer=req.engineer,
             notes=req.notes,
         )
+        duplicate = retained_text.startswith("[DUPLICATE IGNORED]")
         return {
-            "status": "retained",
+            "status": "duplicate_ignored" if duplicate else "retained",
             "synthetic": True,
             "bank_id": mem.bank_id,
             "retained_memory": retained_text,
         }
+    except RuntimeError as e:
+        msg = str(e)
+        if "HINDSIGHT_API_KEY is missing" in msg:
+            raise HTTPException(status_code=503, detail="HINDSIGHT_API_KEY is not configured")
+        raise HTTPException(status_code=502, detail=f"Hindsight retain failed: {msg}")
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=f"Unexpected error: {type(e).__name__}")
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -210,3 +276,11 @@ def dashboard():
         content=html_file.read_text(encoding="utf-8"),
         headers={"Cache-Control": "no-store"},
     )
+
+
+@app.get("/styles.css")
+def legacy_styles():
+    css_file = STATIC_DIR / "styles.css"
+    if not css_file.exists():
+        raise HTTPException(status_code=404, detail="styles.css not found")
+    return HTMLResponse(content=css_file.read_text(encoding="utf-8"), media_type="text/css")
