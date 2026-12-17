@@ -1,7 +1,7 @@
 # FROSTPATH — Persistent Operational Memory for Cold-Chain Logistics
 
 **Live App:** [https://frostpath.vercel.app](https://frostpath.vercel.app)  
-**Built by:** Team VEXORIN · **HackWithHyderabad 4.0**
+**Built by:** Team VEXORIN
 
 > **Every shipment leaves a trail. Every verified outcome becomes experience.**
 
