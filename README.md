@@ -56,6 +56,9 @@ Open **[https://frostpath.vercel.app](https://frostpath.vercel.app)** and follow
           │   Peak, duration, slope,    │ │   Retain · Recall · Reflect │ │   openai/gpt-oss-120b       │
           │   door & phase extraction   │ │   (frostpath-vexorin-v1)    │ │   (qwen/qwen3-32b fallback) │
           └─────────────────────────────┘ └─────────────────────────────┘ └─────────────────────────────┘
+```
+
+---
 
 ## Team Perspectives & Community Write-Ups
 
